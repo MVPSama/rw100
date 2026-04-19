@@ -1,0 +1,181 @@
+import java.time.LocalDate;
+public class Main {
+    public static void main(String[] args) {
+        Department d1 = new Department();
+            d1.id = 1;
+            d1.name = "Sale";
+        Department d2 = new Department();
+            d2.id = 2;
+            d2.name = "Marketing";
+        Department d3 = new Department();
+            d3.id = 3;
+            d3.name = "HR";
+
+        Position p1 = new Position();
+            p1.id = 1;
+            p1.name = PositionName.PM;
+        Position p2 = new Position();
+            p2.id = 2;
+            p2.name = PositionName.DEV;
+        Position p3 = new Position();
+            p3.id = 3;
+            p3.name = PositionName.TEST;
+
+        Account a1 = new Account();
+            a1.id = 1;
+            a1.email = "a1@gmail.com";
+            a1.userName = "User1";
+            a1.department = d1;
+            a1.position = p1;
+            a1.createDate = LocalDate.of(2026, 4, 19);
+        Account a2 = new Account();
+            a2.id = 2;
+            a2.email = "a2@gmail.com";
+            a2.userName = "User2";
+            a2.department = d2;
+            a2.position = p2;
+            a2.createDate = LocalDate.of(2026, 4, 20);
+        Account a3 = new Account();
+            a3.id = 3;
+            a3.email = "a3@gmail.com";
+            a3.userName = "User3";
+            a3.department = d3;
+            a3.position = p3;
+            a3.createDate = LocalDate.of(2026, 4, 21);
+
+        Group g1 = new Group();
+            g1.id = 1;
+            g1.name = "Group1";
+            g1.creator = a1;
+            g1.createDate = LocalDate.of(2026,4,22);
+        Group g2 = new Group();
+            g2.id = 2;
+            g2.name = "Group2";
+            g2.creator = a2;
+            g2.createDate = LocalDate.of(2026,4,23);
+        Group g3 = new Group();
+            g3.id = 3;
+            g3.name = "Group3";
+            g3.creator = a3;
+            g3.createDate = LocalDate.of(2026,4,24);
+
+        GroupAccount ga1 = new GroupAccount();
+            ga1.group = g1;
+            ga1.account = a1;
+            ga1.joinDate = LocalDate.of(2026, 4, 23);
+        GroupAccount ga2 = new GroupAccount();
+            ga2.group = g2;
+            ga2.account = a2;
+            ga2.joinDate = LocalDate.of(2026, 4, 24);
+        GroupAccount ga3 = new GroupAccount();
+            ga3.group = g3;
+            ga3.account = a3;
+            ga3.joinDate = LocalDate.of(2026, 4, 25);
+
+        TypeQuestion t1 = new TypeQuestion();
+            t1.id = 1;
+            t1.name = TypeName.ESSAY;
+        TypeQuestion t2 = new TypeQuestion();
+            t2.id = 1;
+            t2.name = TypeName.ESSAY;
+
+
+        TypeQuestion t3 = new TypeQuestion();
+            t3.id = 2;
+            t3.name = TypeName.MULTIPLE_CHOICE;
+
+        CategoryQuestion c1 = new CategoryQuestion();
+            c1.id = 1;
+            c1.name = "Java";
+        CategoryQuestion c2 = new CategoryQuestion();
+            c2.id = 1;
+            c2.name = "Java";
+        CategoryQuestion c3 = new CategoryQuestion();
+            c3.id = 1;
+            c3.name = "Java";
+
+        Question q1 = new Question();
+            q1.id = 1;
+            q1.content = "Conten1";
+            q1.Category = c1;
+            q1.type = t1;
+            q1.creator = a1;
+            q1.createDate = LocalDate.now();
+        Question q2 = new Question();
+            q2.id = 1;
+            q2.content = "Conten2";
+            q2.Category = c1;
+            q2.type = t1;
+            q2.creator = a1;
+            q2.createDate = LocalDate.now();
+        Question q3 = new Question();
+            q3.id = 1;
+            q3.content = "Conten3";
+            q3.Category = c1;
+            q3.type = t1;
+            q3.creator = a1;
+            q3.createDate = LocalDate.now();
+
+        Answer an1 = new Answer();
+            an1.id = 1;
+            an1.content = "Answer1";
+            an1.question = q1;
+            an1.isCorrect = true;
+        Answer an2 = new Answer();
+            an2.id = 2;
+            an2.content = "Answer2";
+            an2.question = q1;
+            an2.isCorrect = false;
+        Answer an3 = new Answer();
+            an3.id = 3;
+            an3.content = "Answer3";
+            an3.question = q1;
+            an3.isCorrect = true;
+
+        Exam e1 = new Exam();
+            e1.id = 1;
+            e1.code = "CODE 1";
+            e1.title = "Title 1";
+            e1.category = c1;
+            e1.duration = "60";
+            e1.creator = a1;
+            e1.createDate = LocalDate.now();
+        Exam e2 = new Exam();
+            e2.id = 2;
+            e2.code = "CODE 2";
+            e2.title = "Title 2";
+            e2.category = c1;
+            e2.duration = "60";
+            e2.creator = a1;
+            e2.createDate = LocalDate.now();
+        Exam e3 = new Exam();
+            e3.id = 3;
+            e3.code = "CODE 3";
+            e3.title = "Title 3";
+            e3.category = c1;
+            e3.duration = "60";
+            e3.creator = a1;
+            e3.createDate = LocalDate.now();
+
+        ExamQuestion eq1 = new ExamQuestion();
+            eq1.exam = e1;
+            eq1.question = q1;
+        ExamQuestion eq2 = new ExamQuestion();
+            eq2.exam = e1;
+            eq2.question = q1;
+        ExamQuestion eq3 = new ExamQuestion();
+            eq3.exam = e1;
+            eq3.question = q1;
+
+        System.out.println(d1.name);
+        System.out.println(p1.name);
+        System.out.println(a1.userName);
+        System.out.println(g1.name);
+        System.out.println(ga1.joinDate);
+        System.out.println(t1.name);
+        System.out.println(c1.name);
+        System.out.println(q1.content);
+        System.out.println(an1.content);
+        System.out.println(e1.title);
+    }
+}
